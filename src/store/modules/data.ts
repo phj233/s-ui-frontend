@@ -30,6 +30,8 @@ export interface LoadedData {
   subURI?: string
   os?: string
   enableTraffic?: boolean
+  // Multi-region nodes are off by default; the panel hides their page while off.
+  nodesEnabled?: boolean
   config?: Config
   clients?: Client[]
   inbounds?: Inbound[]
@@ -62,6 +64,8 @@ const Data = defineStore('Data', {
     subURI: "",
     os: "",
     enableTraffic: false,
+    // Off until the server says otherwise, matching the backend default.
+    nodesEnabled: false,
     // The core is stopped on purpose. Polled with the rest so every page can
     // say so, not just the one that turned it on.
     maintenance: false,
@@ -108,6 +112,7 @@ const Data = defineStore('Data', {
       // which the old test discarded, so the panel kept showing it as on until
       // the page was reloaded.
       if (Object.hasOwn(data, 'enableTraffic')) this.enableTraffic = data.enableTraffic ?? false
+      if (Object.hasOwn(data, 'nodesEnabled')) this.nodesEnabled = data.nodesEnabled ?? false
       if (data.config) this.config = data.config
       if (Object.hasOwn(data, 'clients')) this.clients = data.clients ?? []
       if (Object.hasOwn(data, 'inbounds')) this.inbounds = data.inbounds ?? []

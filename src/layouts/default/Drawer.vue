@@ -51,8 +51,10 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import router from '@/router'
 import { logout } from '@/plugins/httputil'
+import Data from '@/store/modules/data'
 
 const props = defineProps<{ isMobile: boolean, displayDrawer: boolean }>()
 defineEmits<{ toggleDrawer: [] }>()
@@ -61,13 +63,19 @@ const showDrawer = computed((): boolean => {
   return props.displayDrawer
 })
 
-const menu = [
+const { nodesEnabled } = storeToRefs(Data())
+
+const menu = computed(() => [
   { title: 'pages.home', icon: 'mdi-home',  path: '/' },
   { title: 'pages.inbounds', icon: 'mdi-cloud-download',  path: '/inbounds' },
   { title: 'pages.clients', icon: 'mdi-account-multiple',  path: '/clients' },
   { title: 'pages.outbounds', icon: 'mdi-cloud-upload',  path: '/outbounds' },
   { title: 'pages.endpoints', icon: 'mdi-cloud-tags',  path: '/endpoints' },
-  { title: 'pages.nodes', icon: 'mdi-map-marker-multiple',  path: '/nodes' },
+  // Multi-region nodes are optional and off by default, so their entry only
+  // appears once the feature is switched on in the backend.
+  ...(nodesEnabled.value
+    ? [{ title: 'pages.nodes', icon: 'mdi-map-marker-multiple',  path: '/nodes' }]
+    : []),
   { title: 'pages.services', icon: 'mdi-server',  path: '/services' },
   { title: 'pages.tls', icon: 'mdi-certificate',  path: '/tls' },
   { title: 'pages.basics', icon: 'mdi-application-cog',  path: '/basics' },
@@ -75,7 +83,7 @@ const menu = [
   { title: 'pages.dns', icon: 'mdi-dns',  path: '/dns' },
   { title: 'pages.admins', icon: 'mdi-account-tie',  path: '/admins' },
   { title: 'pages.settings', icon: 'mdi-cog',  path: '/settings' },
-]
+])
 
 const Logout = async () => {
   logout()

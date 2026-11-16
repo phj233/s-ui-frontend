@@ -217,6 +217,19 @@
                 placeholder="0 0 1 * *"
               />
             </v-col>
+            <v-col
+              cols="12"
+              sm="6"
+              md="4"
+            >
+              <v-switch
+                v-model="nodesEnabled"
+                v-tooltip:top="$t('setting.nodesEnabledHint')"
+                color="primary"
+                :label="$t('setting.nodesEnabled')"
+                hide-details
+              />
+            </v-col>
           </v-row>
         </v-window-item>
 
@@ -432,6 +445,7 @@ const settings = ref({
   subClashSprtAll: "false",
   subClashUdp: "false",
   globalReset: "",
+  nodesEnabled: "false",
 })
 
 // The panel settings, exactly as the block above spells them out.
@@ -532,6 +546,13 @@ const subEncode = computed({
 const subShowInfo = computed({
   get: () => { return settings.value.subShowInfo == "true" },
   set: (v:boolean) => { settings.value.subShowInfo = v ? "true" : "false" }
+})
+
+// Off by default. Turning it on is what enables the multi-region node page and
+// the node reconciliation jobs; nothing runs against remote panels until then.
+const nodesEnabled = computed({
+  get: () => { return settings.value.nodesEnabled == "true" },
+  set: (v:boolean) => { settings.value.nodesEnabled = v ? "true" : "false" }
 })
 
 const subRemarkPrefix = computed({

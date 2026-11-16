@@ -228,6 +228,8 @@ export default {
     globalResetHint: "Lịch cron; để trống = tắt",
     subEncode: "Kích hoạt mã hóa",
     subInfo: "Kích hoạt thông tin khách hàng",
+    nodesEnabled: "Nút đa khu vực",
+    nodesEnabledHint: "Tùy chọn. Hiển thị trang nút đa khu vực và đồng bộ người dùng được quản lý, lưu lượng và hạn mức chia sẻ với các bảng điều khiển S-UI khác. Mặc định tắt; khi tắt, không có gì được gửi tới bảng điều khiển từ xa.",
     subRemarkPrefix: "Ghi chú client trong tên node",
     path: "Đường dẫn mặc định",
     update: "Thời gian cập nhật tự động",

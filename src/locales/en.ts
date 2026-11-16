@@ -228,6 +228,8 @@ export default {
     globalResetHint: "Cron schedule; empty = disabled",
     subEncode: "Enable Encoding",
     subInfo: "Enable Client Info",
+    nodesEnabled: "Multi-Region Nodes",
+    nodesEnabledHint: "Optional. Shows the multi-region node page and syncs managed clients, traffic and shared quotas with other S-UI panels. Off by default; while it is off nothing is sent to any remote panel.",
     subRemarkPrefix: "Client Remark in Node Names",
     path: "Default Path",
     update: "Automatic Update Time",

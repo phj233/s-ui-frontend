@@ -228,6 +228,8 @@ export default {
     globalResetHint: "Cron 排程；留空 = 停用",
     subEncode: "啟用編碼",
     subInfo: "啟用用戶資訊",
+    nodesEnabled: "多地區節點",
+    nodesEnabledHint: "可選功能。顯示多地區節點頁面，並與其他 S-UI 面板同步託管使用者、流量與共享配額。預設關閉，關閉時不會向任何遠端面板傳送資料。",
     subRemarkPrefix: "節點名稱包含用戶備註",
     path: "預設路徑",
     update: "自動更新時間",

@@ -228,6 +228,8 @@ export default {
     globalResetHint: "Cron 计划；留空 = 关闭",
     subEncode: "启用 Base64 编码",
     subInfo: "启用用户信息",
+    nodesEnabled: "多地区节点",
+    nodesEnabledHint: "可选功能。显示多地区节点页面，并与其他 S-UI 面板同步托管用户、流量与共享配额。默认关闭，关闭时不会向任何远程面板发送数据。",
     subRemarkPrefix: "节点名称包含用户备注",
     path: "默认路径",
     update: "自动更新时间",
