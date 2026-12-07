@@ -481,6 +481,7 @@ const save = async () => {
       message: i18n.global.t('actions.set') + " " + i18n.global.t('pages.settings')
     })
     setData(msg.obj.settings)
+    Data().nodesEnabled = msg.obj.settings.nodesEnabled == 'true'
   }
   loading.value = false
 }

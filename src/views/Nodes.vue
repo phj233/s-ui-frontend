@@ -277,7 +277,7 @@ async function loadNodes() {
 
 function showModal(node?: ManagedNode) {
   isEdit.value = !!node
-  draft.value = node ? { ...node, inboundTags: [...node.inboundTags] } : emptyNode()
+  draft.value = node ? { ...node, inboundTags: [...(node.inboundTags ?? [])] } : emptyNode()
   remoteInbounds.value = []
   probeError.value = ''
   dialog.value = true
