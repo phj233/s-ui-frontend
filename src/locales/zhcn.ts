@@ -104,6 +104,13 @@ export default {
       exclStats: "排除图表数据",
       exclChanges: "排除变更数据",
       sbConfig: "下载 Sing-Box 配置",
+      uploading: "正在上传并检查备份…",
+      restarting: "备份已恢复，正在等待面板重启…",
+      restored: "面板已恢复运行。请使用备份中的管理员账户登录。",
+      tlsCleared: "备份中的证书文件无法在此服务器上加载，因此已为以下项关闭 HTTPS：{servers}。请在设置中填写新的证书路径。",
+      moved: "备份中的设置将面板地址改为 {url}",
+      openPanel: "打开面板",
+      notBack: "面板在一分钟内未能恢复。请使用以下命令查看服务日志：s-ui log",
     },
     stats: {
       title: "使用量与统计",
@@ -456,6 +463,9 @@ export default {
       ifName: "接口名称",
       excludeMptcp: "排除 MPTCP",
       fallbackRuleIndex: "iproute2 回退规则索引",
+      endpointIndependentNat: "端点无关 NAT",
+      routeAddr: "路由地址",
+      routeExcludeAddr: "排除路由地址",
     },
     vless: {
       flow: "流控",
@@ -541,7 +551,10 @@ export default {
     anytls: {
       idleInterval: "空闲会话检查间隔",
       idleTimeout: "空闲会话超时",
-      minIdle: "最小空闲会话数"
+      minIdle: "最小空闲会话数",
+      paddingDefault: "默认",
+      paddingRandom: "随机",
+      paddingCustom: "自定义"
     },
   },
   in: {
@@ -588,6 +601,7 @@ export default {
     idleTimeout: "空闲超时",
     pingTimeout: "Ping 超时",
     grpcServiceName: "gRPC 服务名称",
+    grpcServiceNameSlash: "包含 \"/\"：大多数客户端（Xray、sing-box）将无法连接。请仅使用字母、数字和 - _ .",
     grpcPws: "允许无流时保持连接",
   },
   mux: {
@@ -627,6 +641,7 @@ export default {
     rulesetMatchSrc: "规则集 IP CIDR 匹配源 IP",
     preferredBy: "优选出站",
     interfaceAddr: "接口地址",
+    process: "进程",
     options: "规则选项",
     domainRules: "域名/IP",
     srcIpRules: "源 IP",

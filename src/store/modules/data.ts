@@ -33,6 +33,9 @@ export interface LoadedData {
   // Multi-region nodes are off by default; the panel hides their page while off.
   nodesEnabled?: boolean
   config?: Config
+  // Identifies the stored config `config` was read from; sent back on a config
+  // save so the server can refuse one made from a stale page.
+  configStamp?: string
   clients?: Client[]
   inbounds?: Inbound[]
   outbounds?: Outbound[]
@@ -74,6 +77,7 @@ const Data = defineStore('Data', {
     updateVisible: false,
     onlines: <Onlines>{inbound: [], outbound: [], user: []},
     config: <Config>{},
+    configStamp: "",
     inbounds: <Inbound[]>[],
     outbounds: <Outbound[]>[],
     services: <Srv[]>[],
@@ -114,6 +118,7 @@ const Data = defineStore('Data', {
       if (Object.hasOwn(data, 'enableTraffic')) this.enableTraffic = data.enableTraffic ?? false
       if (Object.hasOwn(data, 'nodesEnabled')) this.nodesEnabled = data.nodesEnabled ?? false
       if (data.config) this.config = data.config
+      if (data.configStamp) this.configStamp = data.configStamp
       if (Object.hasOwn(data, 'clients')) this.clients = data.clients ?? []
       if (Object.hasOwn(data, 'inbounds')) this.inbounds = data.inbounds ?? []
       if (Object.hasOwn(data, 'outbounds')) this.outbounds = data.outbounds ?? []
@@ -142,9 +147,17 @@ const Data = defineStore('Data', {
         object: object,
         action: action,
         data: JSON.stringify(data, null, 2),
-        initUsers: initUsers?.join(',') ?? undefined
+        initUsers: initUsers?.join(',') ?? undefined,
+        // Every page saves the whole config as it holds it, so a page that
+        // went stale -- open across a restore, or in another tab -- would
+        // write its old config, rules and all, over the stored one (#1374).
+        configBase: object === 'config' ? this.configStamp : undefined,
       }
       const msg = await HttpUtils.post<LoadedData>('api/save', postData)
+      if (!msg.success && object === 'config') {
+        // Refused, most likely as stale: fetch everything on the next poll.
+        this.lastLoad = 0
+      }
       if (msg.success) {
         const objectName = ['tls', 'config'].includes(object) ? object : object.substring(0, object.length - 1)
         push.success({

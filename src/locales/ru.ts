@@ -104,6 +104,13 @@ export default {
       exclStats: "Исключить графики",
       exclChanges: "Исключить изменения",
       sbConfig: "Скачать конфигурацию Sing-Box",
+      uploading: "Загрузка и проверка резервной копии…",
+      restarting: "Резервная копия восстановлена. Ожидание перезапуска панели…",
+      restored: "Панель снова доступна. Войдите под учётной записью администратора из резервной копии.",
+      tlsCleared: "Файлы сертификатов из резервной копии не удаётся загрузить на этом сервере, поэтому HTTPS отключён для: {servers}. Укажите новые пути к сертификатам в настройках.",
+      moved: "Настройки из резервной копии переносят панель на {url}",
+      openPanel: "Открыть панель",
+      notBack: "Панель не запустилась в течение минуты. Проверьте журнал службы командой: s-ui log",
     },
     stats: {
       title: "Использование и количество",
@@ -456,6 +463,9 @@ export default {
       ifName: "Имя интерфейса",
       excludeMptcp: "Исключить MPTCP",
       fallbackRuleIndex: "Индекс правила iproute2 fallback",
+      endpointIndependentNat: "Endpoint Independent NAT",
+      routeAddr: "Маршрутизируемые адреса",
+      routeExcludeAddr: "Исключённые из маршрутизации адреса",
     },
     vless: {
       flow: "Поток",
@@ -541,7 +551,10 @@ export default {
     anytls: {
       idleInterval: "Интервал проверки неактивных сессий",
       idleTimeout: "Тайм-аут неактивной сессии",
-      minIdle: "Минимум неактивных сессий"
+      minIdle: "Минимум неактивных сессий",
+      paddingDefault: "По умолчанию",
+      paddingRandom: "Случайная",
+      paddingCustom: "Своя"
     },
   },
   in: {
@@ -588,6 +601,7 @@ export default {
     idleTimeout: "Таймаут бездействия",
     pingTimeout: "Таймаут пинга",
     grpcServiceName: "Имя службы",
+    grpcServiceNameSlash: "Содержит «/»: большинство клиентов (Xray, sing-box) не подключатся. Используйте буквы, цифры, - _ .",
     grpcPws: "Разрешить без потока",
   },
   mux: {
@@ -627,6 +641,7 @@ export default {
     rulesetMatchSrc: "Набор правил для соответствия источника IPcidr",
     preferredBy: "Предпочтительный исходящий",
     interfaceAddr: "Адрес интерфейса",
+    process: "Процесс",
     options: "Параметры правила",
     domainRules: "Домен/IP",
     srcIpRules: "Источник IP",

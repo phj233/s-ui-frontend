@@ -104,6 +104,13 @@ export default {
       exclStats: "Loại trừ các biểu đồ",
       exclChanges: "Loại trừ các thay đổi",
       sbConfig: "Tải xuống cấu hình Sing-Box",
+      uploading: "Đang tải lên và kiểm tra bản sao lưu…",
+      restarting: "Đã khôi phục bản sao lưu. Đang chờ bảng điều khiển khởi động lại…",
+      restored: "Bảng điều khiển đã hoạt động trở lại. Hãy đăng nhập bằng tài khoản quản trị trong bản sao lưu.",
+      tlsCleared: "Không thể tải các tệp chứng chỉ trong bản sao lưu trên máy chủ này, vì vậy HTTPS đã tắt cho: {servers}. Hãy đặt đường dẫn chứng chỉ mới trong Cài đặt.",
+      moved: "Cài đặt trong bản sao lưu chuyển bảng điều khiển sang {url}",
+      openPanel: "Mở bảng điều khiển",
+      notBack: "Bảng điều khiển không khởi động lại trong vòng một phút. Kiểm tra nhật ký dịch vụ bằng lệnh: s-ui log",
     },
     stats: {
       title: "Sử dụng và số lượng",
@@ -456,6 +463,9 @@ export default {
       ifName: "Tên Giao diện",
       excludeMptcp: "Loại trừ MPTCP",
       fallbackRuleIndex: "Chỉ số quy tắc dự phòng iproute2",
+      endpointIndependentNat: "NAT độc lập endpoint",
+      routeAddr: "Địa chỉ định tuyến",
+      routeExcludeAddr: "Địa chỉ loại trừ định tuyến",
     },
     vless: {
       flow: "Luồng",
@@ -541,7 +551,10 @@ export default {
     anytls: {
       idleInterval: "Khoảng kiểm tra phiên nhàn rỗi",
       idleTimeout: "Thời gian chờ phiên nhàn rỗi",
-      minIdle: "Số phiên nhàn rỗi tối thiểu"
+      minIdle: "Số phiên nhàn rỗi tối thiểu",
+      paddingDefault: "Mặc định",
+      paddingRandom: "Ngẫu nhiên",
+      paddingCustom: "Tùy chỉnh"
     },
   },
   in: {
@@ -588,6 +601,7 @@ export default {
     idleTimeout: "Thời gian Chờ Chờ đợi",
     pingTimeout: "Thời gian Chờ Ping",
     grpcServiceName: "Tên Dịch vụ",
+    grpcServiceNameSlash: "Chứa \"/\": hầu hết client (Xray, sing-box) sẽ không kết nối được. Chỉ dùng chữ, số và - _ .",
     grpcPws: "Cho phép mà không Có Luồng",
   },
   mux: {
@@ -627,6 +641,7 @@ export default {
     rulesetMatchSrc: "Bộ quy tắc IPcidr Phù hợp Nguồn",
     preferredBy: "Ưu tiên theo đầu ra",
     interfaceAddr: "Địa chỉ giao diện",
+    process: "Tiến trình",
     options: "Tùy chọn Quy tắc",
     domainRules: "Tên miền/IP",
     srcIpRules: "IP Nguồn",
